@@ -318,6 +318,14 @@ def draw():
     polyline(bezier((706, 868), (696, 892), (700, 908), (712, 922), 16),
              15, COFFEE)
 
+    # ---- faint steam curls rising off the still-hot spill ------------------
+    for sx, sy, sway, rise in ((668, 832, 18, 118), (700, 852, -14, 96),
+                                (940, 846, 14, 104)):
+        steam = bezier((sx, sy), (sx + sway, sy - rise * 0.36),
+                       (sx - sway, sy - rise * 0.68), (sx + sway * 0.4, sy - rise), 32)
+        polyline(steam, 10, (255, 252, 246), alpha=0.42)
+        polyline(steam, 4, (255, 255, 255), alpha=0.55)
+
     # ---- motion / surprise marks near the mug -------------------------------
     for mx, my, ang in ((690, 692, -0.7), (740, 656, -0.25), (668, 756, -1.1)):
         x2 = mx + 44 * math.cos(ang + math.pi)
